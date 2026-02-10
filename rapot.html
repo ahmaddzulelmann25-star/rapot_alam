@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Raport SMAN 7 DEPOK | Kelas XII</title>
+    <style>
+        :root {
+            --sman7-blue: #1e3a8a;
+            --sman7-gold: #fbbf24;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        /* Navigasi */
+        nav {
+            background: var(--sman7-blue);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-links button {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            margin-left: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .nav-links button:hover {
+            background: var(--sman7-gold);
+            color: var(--sman7-blue);
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .page { display: none; }
+        .active { display: block; }
+
+        /* Header Raport */
+        .kop-surat {
+            text-align: center;
+            border-bottom: 4px double #000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th { background-color: #f1f5f9; }
+
+        input[type="number"], input[type="text"] {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .btn-action {
+            background: var(--sman7-blue);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .lulus { background: #dcfce7; color: #166534; }
+        .remedial { background: #fee2e2; color: #991b1b; }
+
+        @media print {
+            nav, .no-print { display: none !important; }
+            .container { box-shadow: none; margin: 0; width: 100%; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="font-weight: bold; font-size: 1.2rem;">E-RAPORT SMAN 7 DEPOK</div>
+    <div class="nav-links">
+        <button onclick="showPage('home')">Beranda</button>
+        <button onclick="showPage('input')">Input Nilai</button>
+        <button onclick="showPage('raport')">Lihat Raport</button>
+    </div>
+</nav>
+
+<div class="container">
+    
+    <div id="home" class="page active">
+        <div style="text-align: center; padding: 50px 0;">
+            <a href="https://ibb.co.com/JwrwJhPv"><img src="https://i.ibb.co.com/JwrwJhPv/images.png" alt="images" border="0"></a>
+            <h2>Selamat Datang di Sistem Raport Digital</h2>
+            <h3>SMAN 7 DEPOK</h3>
+            <p>Tahun Ajaran 2024-2026 | Semester Akhir (Genap) Kelas XII| by abdul salam</p>
+            <hr style="width: 50%; margin: 20px auto;">
+            <button class="btn-action" onclick="showPage('input')">Mulai Input Data Siswa</button>
+        </div>
+    </div>
+
+    <div id="input" class="page">
+        <h2>Form Input Data & Nilai</h2>
+        <div class="info-grid">
+            <div>
+                <label>Nama Siswa:</label><br>
+                <input type="text" id="in_nama" placeholder="Nama Lengkap" oninput="updateData()">
+            </div>
+            <div>
+                <label>NISN:</label><br>
+                <input type="text" id="in_nisn" placeholder="Nomor Induk Siswa" oninput="updateData()">
+            </div>
+            <div>
+                <label>Kelas:</label><br>
+                <input type="text" id="in_kelas" value="XII - MIPS 1" oninput="updateData()">
+            </div>
+            <div>
+                <label>Wali Kelas:</label><br>
+                <input type="text" id="in_wali" placeholder="Nama Guru" oninput="updateData()">
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Mata Pelajaran</th>
+                    <th>KKM</th>
+                    <th>Nilai Pengetahuan</th>
+                    <th>Nilai Keterampilan</th>
+                </tr>
+            </thead>
+            <tbody id="input-table">
+                <tr>
+                    <td>Pendidikan Agama</td>
+                    <td>78</td>
+                    <td><input type="number" class="p-val" value="0" onchange="hitungSemua()"></td>
+                    <td><input type="number" class="k-val" value="0" onchange="hitungSemua()"></td>
+                </tr>
+                <tr>
+                    <td>Bahasa Indonesia</td>
+                    <td>75</td>
+                    <td><input type="number" class="p-val" value="0" onchange="hitungSemua()"></td>
+                    <td><input type="number" class="k-val" value="0" onchange="hitungSemua()"></td>
+                </tr>
+                <tr>
+                    <td>Matematika (Wajib)</td>
+                    <td>75</td>
+                    <td><input type="number" class="p-val" value="0" onchange="hitungSemua()"></td>
+                    <td><input type="number" class="k-val" value="0" onchange="hitungSemua()"></td>
+                </tr>
+                <tr>
+                    <td>Bahasa Inggris</td>
+                    <td>75</td>
+                    <td><input type="number" class="p-val" value="0" onchange="hitungSemua()"></td>
+                    <td><input type="number" class="k-val" value="0" onchange="hitungSemua()"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="btn-action" onclick="showPage('raport')">Lihat Hasil Akhir</button>
+    </div>
+
+    <div id="raport" class="page">
+        <div class="kop-surat">
+            <h2 style="margin:0">PEMERINTAH PROVINSI JAWA BARAT</h2>
+            <h2 style="margin:0">DINAS PENDIDIKAN</h2>
+            <h1 style="margin:5px 0">SMA NEGERI 7 DEPOK</h1>
+            <p style="margin:0">Jl. Masjid Al-Amsir, Kec. Tapos, Kota Depok, Jawa Barat</p>
+        </div>
+
+        <h3 style="text-align: center;">LAPORAN HASIL BELAJAR SISWA (AKHIR)</h3>
+        
+        <div class="info-grid">
+            <div>
+                <p>Nama: <strong id="out_nama">-</strong></p>
+                <p>NISN: <span id="out_nisn">-</span></p>
+            </div>
+            <div style="text-align: right;">
+                <p>Kelas: <span id="out_kelas">-</span></p>
+                <p>Tahun Pelajaran: 2024-2026</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Nilai Akhir</th>
+                    <th>Predikat</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody id="output-table">
+                </tbody>
+        </table>
+
+        <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+            <div style="text-align: center;">
+                <p>Mengetahui,</p>
+                <p>Orang Tua/Wali</p>
+                <br><br><br>
+                <p>(.........................)</p>
+            </div>
+            <div style="text-align: center;">
+                <p>Depok, <span id="tgl-skrg"></span></p>
+                <p>Wali Kelas,</p>
+                <br><br><br>
+                <p><strong id="out_wali">.........................</strong></p>
+            </div>
+        </div>
+
+        <button class="btn-action no-print" onclick="window.print()" style="background: #059669; width: 100%;">CETAK PDF SEKARANG</button>
+    </div>
+
+</div>
+
+<script>
+    function showPage(pageId) {
+        // Sembunyikan semua halaman
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        // Tampilkan halaman yang dipilih
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function updateData() {
+        document.getElementById('out_nama').innerText = document.getElementById('in_nama').value || "-";
+        document.getElementById('out_nisn').innerText = document.getElementById('in_nisn').value || "-";
+        document.getElementById('out_kelas').innerText = document.getElementById('in_kelas').value || "-";
+        document.getElementById('out_wali').innerText = document.getElementById('in_wali').value || ".........................";
+    }
+
+    function hitungSemua() {
+        const d = new Date();document.getElementById('tgl-skrg').innerText = d.getDate() + " - " + (d.getMonth()+1) + " - " + d.getFullYear();
+        const inputRows = document.querySelectorAll("#input-table tr");
+        const outputTable = document.getElementById("output-table");
+        outputTable.innerHTML = "";
+
+        inputRows.forEach((row, index) => {
+            const mapel = row.cells[0].innerText;
+            const kkm = parseInt(row.cells[1].innerText);
+            const p = parseFloat(row.querySelector(".p-val").value) || 0;
+            const k = parseFloat(row.querySelector(".k-val").value) || 0;
+            
+            const nilaiAkhir = (p + k) / 2;
+            let predikat = "D";
+            if(nilaiAkhir >= 90) predikat = "A";
+            else if(nilaiAkhir >= 80) predikat = "B";
+            else if(nilaiAkhir >= 75) predikat = "C";
+
+            const status = nilaiAkhir >= kkm ? 
+                '<span class="status-badge lulus">Tuntas</span>' : 
+                '<span class="status-badge remedial">Remedial</span>';
+
+            const newRow = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td style="text-align:left">${mapel}</td>
+                    <td>${nilaiAkhir}</td>
+                    <td>${predikat}</td>
+                    <td>${status}</td>
+                </tr>
+            `;
+            outputTable.innerHTML += newRow;
+        });
+    }
+
+    // Set Tanggal Otomatis
+    const d = new Date();
+    document.getElementById('tgl-skrg').innerText = d.getDate() + " - " + (d.getMonth()+1) + " - " + d.getFullYear();
+
+    // Jalankan hitung pertama kali
+    hitungSemua();
+</script>
+
+</body>
+</html>
